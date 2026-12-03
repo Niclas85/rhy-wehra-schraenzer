@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tourplan ’27 | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <title>Tourplan ’27 &amp; ’26 | Rhy-Wehra-Schränzer Öflingen e.V.</title>
     <meta
       name="description"
-      content="Alle 16 Termine der Tour 2027 (s'wird Wild – Schränzer-Zytik) der Rhy-Wehra-Schränzer Öflingen inkl. Schränzerball 06.02.2027, Mainzer Rosenmontagszug 08.02.2027 und Kalender-Export (.ics)."
+      content="Alle 16 Termine der Tour 2027 (s'wird Wild – Schränzer-Zytik) sowie alle 14 Termine der Tour 2026 (Gipfelstürmer) der Rhy-Wehra-Schränzer Öflingen inkl. Kalender-Export (.ics)."
     >
     <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,40 +32,94 @@
           >
         </div>
         <div class="container page-hero__inner">
-          <span class="eyebrow">s’wird Wild · Schränzer-Zytik · Fasnacht 2027</span>
-          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Tour 2027</h1>
+          <span class="eyebrow">s’wird Wild · Schränzer-Zytik &amp; Gipfelstürmer</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Tour 2027 &amp; Tour 2026</h1>
           <p class="page-hero__lead">
-            16 starke Termine von Wehr, Bad Säckingen und Möhlin (CH) bis zum großen
-            <strong>Schränzerball in Öflingen (06.02.2027)</strong>, dem <strong>Mainzer
-            Rosenmontagszug (08.02.2027)</strong> und dem Fastnachtsumzug in Bärenbach. Jeden Termin
-            kannst du direkt als <code>.ics</code> in deinen Kalender speichern.
+            Unsere aktuelle <strong>Tour 2027</strong> mit 16 starken Terminen – inkl.
+            <strong>Schränzerball Öflingen (06.02.2027)</strong> und <strong>Mainzer Rosenmontagszug
+            (08.02.2027)</strong> – sowie unsere komplette <strong>Tour 2026 (Gipfelstürmer)</strong> mit
+            14 Terminen im Überblick. Jeden Termin kannst du direkt als <code>.ics</code> speichern.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.5rem;">
+            <a href="#tour-2027" class="btn btn--primary">Tour 2027 (16 Termine)</a>
+            <a href="#tour-2026" class="btn btn--brass">Tour 2026 (14 Termine)</a>
             <button
               type="button"
-              class="btn btn--brass"
+              class="btn btn--outline-dark"
               data-lightbox-src="media/brand/flyer-tour-2027.jpg"
               data-lightbox-alt="Offizielles Tourplan-Plakat Tour 2027 – s'wird Wild Schränzer-Zytik"
             >
-              Tour 2027 Plakat ansehen
+              Tour ’27 Plakat
             </button>
-            <a href="schraenzerball.html" class="btn btn--primary">Schränzerball 06.02.2027</a>
-            <a href="kontakt.html" class="btn btn--outline-dark">Für Auftritt anfragen</a>
+            <button
+              type="button"
+              class="btn btn--outline-dark"
+              data-lightbox-src="media/brand/flyer-tour-26.jpg"
+              data-lightbox-alt="Offizielles Tourplan-Plakat Tour 2026 – Gipfelstürmer"
+            >
+              Tour ’26 Plakat
+            </button>
           </div>
         </div>
       </section>
 
-      <section class="section section--dark">
+      <!-- Tour 2027 -->
+      <section class="section section--dark" id="tour-2027">
         <div class="container">
-          <div
-            class="filter-bar"
-            id="tour-season-tabs"
-            role="group"
-            aria-label="Saison auswählen"
-            style="margin-block-end: 0.9rem;"
-          ></div>
-          <div class="filter-bar" id="tour-filters" role="group" aria-label="Tourdaten nach Monat filtern"></div>
-          <ul class="tour-list" id="tour-list-mount"></ul>
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Aktuelle Kampagne · s’wird Wild · Schränzer-Zytik</span>
+              <h2 class="section-title">Tour 2027</h2>
+              <p class="section-lead">
+                16 Stationen von Wehr, Bad Säckingen und Möhlin (CH) bis zum Schränzerball (06.02.),
+                dem Mainzer Rosenmontagszug (08.02.) und Bärenbach (09.02.).
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <button
+                type="button"
+                class="btn btn--brass"
+                data-lightbox-src="media/brand/flyer-tour-2027.jpg"
+                data-lightbox-alt="Offizielles Tourplan-Plakat Tour 2027 – s'wird Wild Schränzer-Zytik"
+              >
+                Tour ’27 Plakat ansehen
+              </button>
+              <a href="schraenzerball.html" class="btn btn--primary">Schränzerball 06.02.2027</a>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="tour-2027-filters" role="group" aria-label="Tour 2027 nach Monat filtern"></div>
+          <ul class="tour-list" id="tour-2027-list"></ul>
+        </div>
+      </section>
+
+      <!-- Tour 2026 -->
+      <section class="section section--slate" id="tour-2026">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Saison 2026 · Gipfelstürmer</span>
+              <h2 class="section-title">Tour 2026</h2>
+              <p class="section-lead">
+                Alle 14 Termine unserer Gipfelstürmer-Saison 2026 von Rickenbach und Herten über den
+                Schränzerball in Öflingen bis nach Bärenbach und Hasel.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <button
+                type="button"
+                class="btn btn--brass"
+                data-lightbox-src="media/brand/flyer-tour-26.jpg"
+                data-lightbox-alt="Offizielles Tourplan-Plakat Tour 2026 – Gipfelstürmer"
+              >
+                Tour ’26 Plakat ansehen
+              </button>
+              <a href="galerie.html" class="btn btn--outline-dark">Bilderalben ansehen</a>
+            </div>
+          </div>
+
+          <div class="filter-bar" id="tour-2026-filters" role="group" aria-label="Tour 2026 nach Monat filtern"></div>
+          <ul class="tour-list" id="tour-2026-list"></ul>
         </div>
       </section>
 

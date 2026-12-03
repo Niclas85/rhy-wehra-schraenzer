@@ -118,7 +118,7 @@ export function initShell(activePageId: string): void {
             <div>
               <h2 class="footer-heading">Verein &amp; Musik</h2>
               <ul class="footer-list">
-                <li><a href="tour.html">Tourdaten ’27</a></li>
+                <li><a href="tour.html">Tour ’27 &amp; Tour ’26</a></li>
                 <li><a href="schraenzerball.html">Schränzerball 2027</a></li>
                 <li><a href="mitglieder.html">Mitglieder &amp; Register</a></li>
                 <li><a href="chronik.html">Vereinschronik (seit 1985)</a></li>

@@ -87,7 +87,7 @@ export interface GalleryAlbum {
 
 export const NAV_ITEMS: NavItem[] = [
   { id: 'home', label: 'Startseite', href: 'index.html' },
-  { id: 'tour', label: 'Tour ’27', href: 'tour.html' },
+  { id: 'tour', label: 'Tourplan', href: 'tour.html' },
   { id: 'schraenzerball', label: 'Schränzerball', href: 'schraenzerball.html' },
   { id: 'mitglieder', label: 'Mitglieder', href: 'mitglieder.html' },
   { id: 'galerie', label: 'Bilderalben', href: 'galerie.html' },

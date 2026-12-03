@@ -110,6 +110,7 @@ type AdminTab = 'news' | 'tour' | 'repertoire' | 'members' | 'board' | 'publish'
 function renderDashboard(mount: HTMLElement): void {
   let content: EditableSiteContent = loadSiteContent();
   let activeTab: AdminTab = 'news';
+  let activeTourSeason: '2027' | '2026' = '2027';
   let feedbackMsg = '';
 
   const setFeedback = (msg: string) => {
@@ -129,7 +130,7 @@ function renderDashboard(mount: HTMLElement): void {
   const render = () => {
     const tabs: { key: AdminTab; label: string }[] = [
       { key: 'news', label: 'Top-Event / News' },
-      { key: 'tour', label: `Tour ’27 (${content.tour.length})` },
+      { key: 'tour', label: `Touren ’27 & ’26 (${content.tour.length}/${content.tour2026.length})` },
       { key: 'repertoire', label: `Repertoire (${content.repertoire.length})` },
       { key: 'members', label: `Mitglieder (${content.members.length})` },
       { key: 'board', label: 'Vorstandschaft' },
@@ -268,19 +269,32 @@ function renderDashboard(mount: HTMLElement): void {
     });
   };
 
-  /* ---- TAB 2: TOUR '26 ---- */
+  /* ---- TAB 2: TOUREN '27 & '26 ---- */
   const renderTourTab = (panel: HTMLElement) => {
+    const is2027 = activeTourSeason === '2027';
+    const currentList = is2027 ? content.tour : content.tour2026;
+    const defaultDate = is2027 ? '2027-01-15' : '2026-01-15';
+
     panel.innerHTML = `
       <div style="display: grid; gap: 1.5rem;">
+        <div class="filter-bar" role="group" aria-label="Tour-Saison wählen" style="margin: 0;">
+          <button type="button" class="filter-pill" data-admin-season="2027" aria-pressed="${is2027}">
+            Tour 2027 (${content.tour.length})
+          </button>
+          <button type="button" class="filter-pill" data-admin-season="2026" aria-pressed="${!is2027}">
+            Tour 2026 (${content.tour2026.length})
+          </button>
+        </div>
+
         <div class="card">
           <h3 style="text-transform: uppercase; font-size: var(--text-xl); margin-block-end: 1rem;">
-            Neuen Tour-Termin hinzufügen
+            Neuen Termin zu Tour ${activeTourSeason} hinzufügen
           </h3>
           <form id="admin-tour-add" class="form-stack">
             <div class="grid-3">
               <div class="field">
                 <label for="tour-date">Datum</label>
-                <input type="date" id="tour-date" name="date" value="2027-01-15" required>
+                <input type="date" id="tour-date" name="date" value="${defaultDate}" required>
               </div>
               <div class="field">
                 <label for="tour-title">Veranstaltung</label>
@@ -314,7 +328,7 @@ function renderDashboard(mount: HTMLElement): void {
 
         <div class="table-wrap">
           <table class="data-table">
-            <caption>Aktuelle Tourdaten (${content.tour.length})</caption>
+            <caption>Tourdaten ${activeTourSeason} (${currentList.length})</caption>
             <thead>
               <tr>
                 <th scope="col">Datum</th>
@@ -325,7 +339,7 @@ function renderDashboard(mount: HTMLElement): void {
               </tr>
             </thead>
             <tbody>
-              ${content.tour
+              ${currentList
                 .map(
                   (ev, idx) => `
                     <tr>
@@ -348,10 +362,17 @@ function renderDashboard(mount: HTMLElement): void {
       </div>
     `;
 
+    panel.querySelectorAll<HTMLButtonElement>('[data-admin-season]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeTourSeason = btn.dataset.adminSeason === '2026' ? '2026' : '2027';
+        render();
+      });
+    });
+
     document.getElementById('admin-tour-add')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.currentTarget as HTMLFormElement);
-      const dateStr = String(fd.get('date') || '2026-02-01');
+      const dateStr = String(fd.get('date') || defaultDate);
       const [, mm, dd] = dateStr.split('-');
       const isJan = mm === '01';
       const newEvent: TourEvent = {
@@ -365,17 +386,17 @@ function renderDashboard(mount: HTMLElement): void {
         category: (String(fd.get('category') || 'Auftritt') as TourEvent['category']),
         highlight: fd.get('highlight') === 'on',
       };
-      content.tour.push(newEvent);
-      content.tour.sort((a, b) => a.date.localeCompare(b.date));
-      commitLocal(`Termin „${newEvent.title}“ hinzugefügt!`);
+      currentList.push(newEvent);
+      currentList.sort((a, b) => a.date.localeCompare(b.date));
+      commitLocal(`Termin „${newEvent.title}“ zu Tour ${activeTourSeason} hinzugefügt!`);
       render();
     });
 
     panel.querySelectorAll<HTMLButtonElement>('[data-del-tour]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const idx = Number(btn.dataset.delTour);
-        const removed = content.tour.splice(idx, 1)[0];
-        commitLocal(`Termin „${removed?.title || ''}“ entfernt.`);
+        const removed = currentList.splice(idx, 1)[0];
+        commitLocal(`Termin „${removed?.title || ''}“ aus Tour ${activeTourSeason} entfernt.`);
         render();
       });
     });

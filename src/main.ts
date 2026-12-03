@@ -8,7 +8,6 @@ import {
   GALLERY_ALBUMS,
   PRESS_ARTICLES,
   REGISTERS,
-  TOUR_2026,
   VIDEOS,
   type RegisterKey,
   type TourEvent,
@@ -226,45 +225,22 @@ function renderMembersPage(content: EditableSiteContent): void {
   renderGrid();
 }
 
-/* ---------- TOUR '27 (+ RÜCKBLICK '26) ---------- */
-function renderTourPage(content: EditableSiteContent): void {
-  const seasonMount = document.getElementById('tour-season-tabs');
-  const listMount = document.getElementById('tour-list-mount');
-  const filterMount = document.getElementById('tour-filters');
-  if (!listMount || !filterMount) return;
+/* ---------- TOUR '27 & TOUR '26 ---------- */
+function mountTourSection(
+  tourList: TourEvent[],
+  yearLabel: string,
+  filterMountId: string,
+  listMountId: string
+): void {
+  const filterMount = document.getElementById(filterMountId);
+  const listMount = document.getElementById(listMountId);
+  if (!filterMount || !listMount) return;
 
-  let activeSeason: '2027' | '2026' = '2027';
   let activeMonth: 'all' | 'jan' | 'feb' = 'all';
 
-  const getActiveList = () => (activeSeason === '2027' ? content.tour : TOUR_2026);
-
-  const renderSeasons = () => {
-    if (!seasonMount) return;
-    seasonMount.innerHTML = `
-      <button type="button" class="filter-pill" data-season="2027" aria-pressed="${activeSeason === '2027'}">
-        Tour ’27 – Aktuell <span class="filter-pill__count">${content.tour.length}</span>
-      </button>
-      <button type="button" class="filter-pill" data-season="2026" aria-pressed="${activeSeason === '2026'}">
-        Rückblick: Tour ’26 <span class="filter-pill__count">${TOUR_2026.length}</span>
-      </button>
-    `;
-
-    seasonMount.querySelectorAll<HTMLButtonElement>('[data-season]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        activeSeason = btn.dataset.season === '2026' ? '2026' : '2027';
-        activeMonth = 'all';
-        renderSeasons();
-        renderFilters();
-        renderList();
-      });
-    });
-  };
-
   const renderFilters = () => {
-    const tourList = getActiveList();
     const janCount = tourList.filter((e) => e.month === 'jan').length;
     const febCount = tourList.filter((e) => e.month === 'feb').length;
-    const yearLabel = activeSeason;
 
     const options: { key: 'all' | 'jan' | 'feb'; label: string; count: number }[] = [
       { key: 'all', label: `Alle Termine ${yearLabel}`, count: tourList.length },
@@ -291,7 +267,6 @@ function renderTourPage(content: EditableSiteContent): void {
   };
 
   const renderList = () => {
-    const tourList = getActiveList();
     const events =
       activeMonth === 'all' ? tourList : tourList.filter((ev) => ev.month === activeMonth);
     listMount.innerHTML = events.map((ev) => renderTourRowHtml(ev, true)).join('');
@@ -304,17 +279,22 @@ function renderTourPage(content: EditableSiteContent): void {
     });
   };
 
-  renderSeasons();
   renderFilters();
   renderList();
+}
+
+function renderTourPage(content: EditableSiteContent): void {
+  mountTourSection(content.tour, '2027', 'tour-2027-filters', 'tour-2027-list');
+  mountTourSection(content.tour2026, '2026', 'tour-2026-filters', 'tour-2026-list');
 }
 
 function renderTourRowHtml(ev: TourEvent, withCalendarBtn: boolean): string {
   const day = ev.dayLabel.split('.')[0];
   const monthShort = ev.month === 'jan' ? 'JAN' : 'FEB';
+  const year = ev.date.slice(0, 4);
   return `
     <li class="tour-row ${ev.highlight ? 'tour-row--highlight' : ''}">
-      <div class="tour-date-badge" aria-label="${ev.dayLabel}2026">
+      <div class="tour-date-badge" aria-label="${ev.dayLabel}${year}">
         <span class="tour-date-badge__day">${day}.</span>
         <span class="tour-date-badge__month">${monthShort}</span>
       </div>
@@ -344,10 +324,11 @@ function downloadIcsEvent(ev: TourEvent): void {
   nextDay.setUTCDate(nextDay.getUTCDate() + 1);
   const dtEnd = nextDay.toISOString().slice(0, 10).replaceAll('-', '');
 
+  const year = ev.date.slice(0, 4);
   const ics = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Rhy-Wehra-Schraenzer Oeflingen e.V.//Tour 2026//DE',
+    `PRODID:-//Rhy-Wehra-Schraenzer Oeflingen e.V.//Tour ${year}//DE`,
     'BEGIN:VEVENT',
     `UID:${ev.id}@rhy-wehra-schraenzer.de`,
     `DTSTART;VALUE=DATE:${dtStart}`,

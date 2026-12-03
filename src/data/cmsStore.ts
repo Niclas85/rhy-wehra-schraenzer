@@ -2,6 +2,7 @@ import {
   BOARD_MEMBERS,
   MEMBERS,
   REPERTOIRE_2026,
+  TOUR_2026,
   TOUR_2027,
   type BoardMember,
   type Member,
@@ -22,6 +23,7 @@ export interface NewsProbeConfig {
 export interface EditableSiteContent {
   newsProbe: NewsProbeConfig;
   tour: TourEvent[];
+  tour2026: TourEvent[];
   repertoire: RepertoireSong[];
   members: Member[];
   board: BoardMember[];
@@ -44,6 +46,7 @@ export function getDefaultContent(): EditableSiteContent {
   return {
     newsProbe: { ...DEFAULT_NEWS_PROBE },
     tour: TOUR_2027.map((e) => ({ ...e })),
+    tour2026: TOUR_2026.map((e) => ({ ...e })),
     repertoire: REPERTOIRE_2026.map((s) => ({ ...s })),
     members: MEMBERS.map((m) => ({ ...m })),
     board: BOARD_MEMBERS.map((b) => ({ ...b })),
@@ -59,6 +62,7 @@ export function loadSiteContent(): EditableSiteContent {
     return {
       newsProbe: { ...defaults.newsProbe, ...(parsed.newsProbe || {}) },
       tour: Array.isArray(parsed.tour) ? parsed.tour : defaults.tour,
+      tour2026: Array.isArray(parsed.tour2026) ? parsed.tour2026 : defaults.tour2026,
       repertoire: Array.isArray(parsed.repertoire) ? parsed.repertoire : defaults.repertoire,
       members: Array.isArray(parsed.members) ? parsed.members : defaults.members,
       board: Array.isArray(parsed.board) ? parsed.board : defaults.board,
@@ -100,6 +104,7 @@ export async function loadPublishedSiteContent(): Promise<EditableSiteContent> {
     return {
       newsProbe: { ...defaults.newsProbe, ...(parsed.newsProbe || {}) },
       tour: Array.isArray(parsed.tour) ? parsed.tour : defaults.tour,
+      tour2026: Array.isArray(parsed.tour2026) ? parsed.tour2026 : defaults.tour2026,
       repertoire: Array.isArray(parsed.repertoire) ? parsed.repertoire : defaults.repertoire,
       members: Array.isArray(parsed.members) ? parsed.members : defaults.members,
       board: Array.isArray(parsed.board) ? parsed.board : defaults.board,
