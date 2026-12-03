@@ -2,7 +2,7 @@ import {
   BOARD_MEMBERS,
   MEMBERS,
   REPERTOIRE_2026,
-  TOUR_2026,
+  TOUR_2027,
   type BoardMember,
   type Member,
   type RepertoireSong,
@@ -28,22 +28,22 @@ export interface EditableSiteContent {
 }
 
 export const DEFAULT_NEWS_PROBE: NewsProbeConfig = {
-  badge: 'Nächstes Highlight',
-  title: 'Offene Probe im Hallenkeller',
+  badge: 'Top-Event 2027',
+  title: 'Schränzerball 2027 – World of Games',
   description:
-    'Du bist mindestens 18 Jahre alt, männlich und hast Lust auf Musik, Gemeinschaft und Fasnacht? Komm unverbindlich vorbei, probiere ein Instrument aus und lerne die Truppe kennen!',
-  dateLabel: 'Samstag, 21.03.',
-  timeLabel: '17:00 Uhr',
-  locationLabel: 'Hallenkeller Öflingen',
-  eligibilityLabel: '18+ · männlich',
+    'Das große Heimspiel am Fasnachtssamstag! Mit Livemusik von SIX4YOU, Kellerbar mit DJ DIRK sowie Halli Galli Maulburg, Los Chrachos Todtnau, Gugge-Brass-Band Murg und Zieefägge Efringen-Kirchen.',
+  dateLabel: 'Samstag, 06.02.2027',
+  timeLabel: 'ab 19:00 Uhr · Eintritt 10 €',
+  locationLabel: 'Schulsporthalle Öflingen',
+  eligibilityLabel: 'Ab 18 · Verkleiden ist Pflicht · Keine Muttizettel',
 };
 
-const STORAGE_KEY = 'rws_cms_overrides_v1';
+const STORAGE_KEY = 'rws_cms_overrides_v2';
 
 export function getDefaultContent(): EditableSiteContent {
   return {
     newsProbe: { ...DEFAULT_NEWS_PROBE },
-    tour: TOUR_2026.map((e) => ({ ...e })),
+    tour: TOUR_2027.map((e) => ({ ...e })),
     repertoire: REPERTOIRE_2026.map((s) => ({ ...s })),
     members: MEMBERS.map((m) => ({ ...m })),
     board: BOARD_MEMBERS.map((b) => ({ ...b })),

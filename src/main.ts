@@ -8,6 +8,7 @@ import {
   GALLERY_ALBUMS,
   PRESS_ARTICLES,
   REGISTERS,
+  TOUR_2026,
   VIDEOS,
   type RegisterKey,
   type TourEvent,
@@ -94,12 +95,12 @@ function renderHomeDynamicSections(content: EditableSiteContent): void {
   const tourPreviewEl = document.getElementById('home-tour-preview');
   if (tourPreviewEl) {
     const featuredIds = new Set([
-      '2026-01-09',
-      '2026-01-25',
-      '2026-02-07',
-      '2026-02-14',
-      '2026-02-15',
-      '2026-02-16',
+      '2027-01-09',
+      '2027-01-30',
+      '2027-01-31',
+      '2027-02-06',
+      '2027-02-08',
+      '2027-02-09',
     ]);
     const featured = content.tour.filter((ev) => ev.highlight || featuredIds.has(ev.id)).slice(0, 6);
     const list = featured.length ? featured : content.tour.slice(0, 6);
@@ -225,23 +226,50 @@ function renderMembersPage(content: EditableSiteContent): void {
   renderGrid();
 }
 
-/* ---------- TOUR '26 ---------- */
+/* ---------- TOUR '27 (+ RÜCKBLICK '26) ---------- */
 function renderTourPage(content: EditableSiteContent): void {
-  const tourList = content.tour;
+  const seasonMount = document.getElementById('tour-season-tabs');
   const listMount = document.getElementById('tour-list-mount');
   const filterMount = document.getElementById('tour-filters');
   if (!listMount || !filterMount) return;
 
+  let activeSeason: '2027' | '2026' = '2027';
   let activeMonth: 'all' | 'jan' | 'feb' = 'all';
 
-  const janCount = tourList.filter((e) => e.month === 'jan').length;
-  const febCount = tourList.filter((e) => e.month === 'feb').length;
+  const getActiveList = () => (activeSeason === '2027' ? content.tour : TOUR_2026);
+
+  const renderSeasons = () => {
+    if (!seasonMount) return;
+    seasonMount.innerHTML = `
+      <button type="button" class="filter-pill" data-season="2027" aria-pressed="${activeSeason === '2027'}">
+        Tour ’27 – Aktuell <span class="filter-pill__count">${content.tour.length}</span>
+      </button>
+      <button type="button" class="filter-pill" data-season="2026" aria-pressed="${activeSeason === '2026'}">
+        Rückblick: Tour ’26 <span class="filter-pill__count">${TOUR_2026.length}</span>
+      </button>
+    `;
+
+    seasonMount.querySelectorAll<HTMLButtonElement>('[data-season]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeSeason = btn.dataset.season === '2026' ? '2026' : '2027';
+        activeMonth = 'all';
+        renderSeasons();
+        renderFilters();
+        renderList();
+      });
+    });
+  };
 
   const renderFilters = () => {
+    const tourList = getActiveList();
+    const janCount = tourList.filter((e) => e.month === 'jan').length;
+    const febCount = tourList.filter((e) => e.month === 'feb').length;
+    const yearLabel = activeSeason;
+
     const options: { key: 'all' | 'jan' | 'feb'; label: string; count: number }[] = [
-      { key: 'all', label: 'Alle Termine', count: tourList.length },
-      { key: 'jan', label: 'Januar 2026', count: janCount },
-      { key: 'feb', label: 'Februar 2026', count: febCount },
+      { key: 'all', label: `Alle Termine ${yearLabel}`, count: tourList.length },
+      { key: 'jan', label: `Januar ${yearLabel}`, count: janCount },
+      { key: 'feb', label: `Februar ${yearLabel}`, count: febCount },
     ];
     filterMount.innerHTML = options
       .map(
@@ -263,6 +291,7 @@ function renderTourPage(content: EditableSiteContent): void {
   };
 
   const renderList = () => {
+    const tourList = getActiveList();
     const events =
       activeMonth === 'all' ? tourList : tourList.filter((ev) => ev.month === activeMonth);
     listMount.innerHTML = events.map((ev) => renderTourRowHtml(ev, true)).join('');
@@ -275,6 +304,7 @@ function renderTourPage(content: EditableSiteContent): void {
     });
   };
 
+  renderSeasons();
   renderFilters();
   renderList();
 }
@@ -342,6 +372,21 @@ function downloadIcsEvent(ev: TourEvent): void {
 
 /* ---------- SCHRÄNZERBALL GALLERY ---------- */
 function renderSchraenzerballGallery(): void {
+  const icsBtn = document.getElementById('schraenzerball-2027-ics');
+  icsBtn?.addEventListener('click', () => {
+    downloadIcsEvent({
+      id: '2027-02-06-schraenzerball',
+      date: '2027-02-06',
+      dayLabel: '06.02.',
+      month: 'feb',
+      monthLabel: 'Februar',
+      title: 'Schränzerball 2027 – Motto: World of Games (ab 19 Uhr, Eintritt 10 €)',
+      location: 'Schulsporthalle Öflingen, Wehr-Öflingen',
+      category: 'Highlight',
+      highlight: true,
+    });
+  });
+
   const mount = document.getElementById('schraenzerball-gallery');
   const album = GALLERY_ALBUMS.find((a) => a.id === 'schraenzerball');
   if (!mount || !album) return;

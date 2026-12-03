@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tourplan ’26 | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <title>Tourplan ’27 | Rhy-Wehra-Schränzer Öflingen e.V.</title>
     <meta
       name="description"
-      content="Alle 18 Auftritte, Umzüge und Bälle der Rhy-Wehra-Schränzer Öflingen auf der Tour 2026 – inklusive Schränzerball und Kalender-Export (.ics)."
+      content="Alle 16 Termine der Tour 2027 (s'wird Wild – Schränzer-Zytik) der Rhy-Wehra-Schränzer Öflingen inkl. Schränzerball 06.02.2027, Mainzer Rosenmontagszug 08.02.2027 und Kalender-Export (.ics)."
     >
     <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,21 +32,24 @@
           >
         </div>
         <div class="container page-hero__inner">
-          <span class="eyebrow">Fasnachtssaison 2026</span>
-          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Tour ’26</h1>
+          <span class="eyebrow">s’wird Wild · Schränzer-Zytik · Fasnacht 2027</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Tour 2027</h1>
           <p class="page-hero__lead">
-            18 Termine von Weil am Rhein über Todtmoos und Bad Säckingen bis zu unserem Heimspiel
-            am Schränzerball in Öflingen. Jeden Termin kannst du direkt als <code>.ics</code> in deinen Kalender speichern.
+            16 starke Termine von Wehr, Bad Säckingen und Möhlin (CH) bis zum großen
+            <strong>Schränzerball in Öflingen (06.02.2027)</strong>, dem <strong>Mainzer
+            Rosenmontagszug (08.02.2027)</strong> und dem Fastnachtsumzug in Bärenbach. Jeden Termin
+            kannst du direkt als <code>.ics</code> in deinen Kalender speichern.
           </p>
           <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.5rem;">
             <button
               type="button"
               class="btn btn--brass"
-              data-lightbox-src="media/brand/flyer-tour-26.jpg"
-              data-lightbox-alt="Original Tourplan-Plakat Tour ’26 der Rhy-Wehra-Schränzer"
+              data-lightbox-src="media/brand/flyer-tour-2027.jpg"
+              data-lightbox-alt="Offizielles Tourplan-Plakat Tour 2027 – s'wird Wild Schränzer-Zytik"
             >
-              Original Tour-Plakat ansehen
+              Tour 2027 Plakat ansehen
             </button>
+            <a href="schraenzerball.html" class="btn btn--primary">Schränzerball 06.02.2027</a>
             <a href="kontakt.html" class="btn btn--outline-dark">Für Auftritt anfragen</a>
           </div>
         </div>
@@ -54,6 +57,13 @@
 
       <section class="section section--dark">
         <div class="container">
+          <div
+            class="filter-bar"
+            id="tour-season-tabs"
+            role="group"
+            aria-label="Saison auswählen"
+            style="margin-block-end: 0.9rem;"
+          ></div>
           <div class="filter-bar" id="tour-filters" role="group" aria-label="Tourdaten nach Monat filtern"></div>
           <ul class="tour-list" id="tour-list-mount"></ul>
         </div>

@@ -128,8 +128,8 @@ function renderDashboard(mount: HTMLElement): void {
 
   const render = () => {
     const tabs: { key: AdminTab; label: string }[] = [
-      { key: 'news', label: 'News & Offene Probe' },
-      { key: 'tour', label: `Tour ’26 (${content.tour.length})` },
+      { key: 'news', label: 'Top-Event / News' },
+      { key: 'tour', label: `Tour ’27 (${content.tour.length})` },
       { key: 'repertoire', label: `Repertoire (${content.repertoire.length})` },
       { key: 'members', label: `Mitglieder (${content.members.length})` },
       { key: 'board', label: 'Vorstandschaft' },
@@ -280,7 +280,7 @@ function renderDashboard(mount: HTMLElement): void {
             <div class="grid-3">
               <div class="field">
                 <label for="tour-date">Datum</label>
-                <input type="date" id="tour-date" name="date" value="2026-02-28" required>
+                <input type="date" id="tour-date" name="date" value="2027-01-15" required>
               </div>
               <div class="field">
                 <label for="tour-title">Veranstaltung</label>
