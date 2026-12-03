@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tourplan ’26 | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <meta
+      name="description"
+      content="Alle 18 Auftritte, Umzüge und Bälle der Rhy-Wehra-Schränzer Öflingen auf der Tour 2026 – inklusive Schränzerball und Kalender-Export (.ics)."
+    >
+    <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="tour">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__bg">
+          <img
+            src="media/generated/tour-alpine-night.jpg"
+            alt=""
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Fasnachtssaison 2026</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Tour ’26</h1>
+          <p class="page-hero__lead">
+            18 Termine von Weil am Rhein über Todtmoos und Bad Säckingen bis zu unserem Heimspiel
+            am Schränzerball in Öflingen. Jeden Termin kannst du direkt als <code>.ics</code> in deinen Kalender speichern.
+          </p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-block-start: 1.5rem;">
+            <button
+              type="button"
+              class="btn btn--brass"
+              data-lightbox-src="media/brand/flyer-tour-26.jpg"
+              data-lightbox-alt="Original Tourplan-Plakat Tour ’26 der Rhy-Wehra-Schränzer"
+            >
+              Original Tour-Plakat ansehen
+            </button>
+            <a href="kontakt.html" class="btn btn--outline-dark">Für Auftritt anfragen</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark">
+        <div class="container">
+          <div class="filter-bar" id="tour-filters" role="group" aria-label="Tourdaten nach Monat filtern"></div>
+          <ul class="tour-list" id="tour-list-mount"></ul>
+        </div>
+      </section>
+
+      <section class="section section--snow">
+        <div class="container">
+          <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+            <div>
+              <span class="eyebrow">Booking &amp; Tourmanagement</span>
+              <h2 class="section-title" style="font-size: var(--text-xl);">
+                Ihr wollt die Rhy-Wehra-Schränzer buchen?
+              </h2>
+              <p style="color: var(--ink-on-light-muted);">
+                Ob Fasnachtsumzug, Hallenveranstaltung, Jubiläum oder Stadtfest – unser Tourmanager
+                <strong>Patrick Rüdiger</strong> freut sich auf eure Anfrage.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <a href="mailto:tourmanager@rhy-wehra-schraenzer.de" class="btn btn--primary">
+                tourmanager@rhy-wehra-schraenzer.de
+              </a>
+              <a href="kontakt.html" class="btn btn--outline-light">Kontaktformular</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </body>
+</html>

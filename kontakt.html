@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <meta
+      name="description"
+      content="Kontakt zu den Rhy-Wehra-Schränzern Öflingen e.V. – für Auftrittsanfragen, Mitgliedschaft, Schränzerball und allgemeine Rückfragen."
+    >
+    <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="kontakt">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__bg">
+          <img
+            src="media/generated/brass-craft.jpg"
+            alt=""
+            width="1200"
+            height="800"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Immer gerne für euch da</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Kontakt</h1>
+          <p class="page-hero__lead">
+            Zögere nicht bei Fragen zu Auftritten, der Offenen Probe, dem Schränzerball oder einer
+            Mitgliedschaft – wir melden uns schnellstmöglich zurück!
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--snow">
+        <div class="container">
+          <div class="grid-2" style="align-items: start;">
+            <!-- Direct Contacts Card -->
+            <div style="display: grid; gap: 1.5rem;">
+              <div class="card card--dark">
+                <span class="eyebrow">Postanschrift</span>
+                <h2 style="font-size: var(--text-xl); text-transform: uppercase;">Rhy-Wehra Schränzer 1988 e.V.</h2>
+                <p style="color: var(--ink-on-dark-muted);">
+                  Postfach 02<br>
+                  79664 Wehr-Öflingen
+                </p>
+                <p style="color: var(--ink-on-dark-muted); margin-block-start: 1rem;">
+                  <strong style="color: #fff;">Probelokal:</strong><br>
+                  Hallenkeller Öflingen · Wehratalstraße 48, 79664 Wehr
+                </p>
+              </div>
+
+              <div class="card">
+                <span class="eyebrow">Direkte Ansprechpartner</span>
+                <h2 style="font-size: var(--text-xl); text-transform: uppercase;">E-Mail-Adressen</h2>
+                <ul style="list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem;">
+                  <li>
+                    <strong>Allgemein:</strong><br>
+                    <a href="mailto:info@rhy-wehra-schraenzer.de" style="color: var(--brand-orange-ink); font-weight: 600;">info@rhy-wehra-schraenzer.de</a>
+                  </li>
+                  <li>
+                    <strong>1. Vorstand (Peter Probst):</strong><br>
+                    <a href="mailto:1.vorstand@rhy-wehra-schraenzer.de" style="color: var(--brand-orange-ink); font-weight: 600;">1.vorstand@rhy-wehra-schraenzer.de</a>
+                  </li>
+                  <li>
+                    <strong>Tourmanager / Booking (Patrick Rüdiger):</strong><br>
+                    <a href="mailto:tourmanager@rhy-wehra-schraenzer.de" style="color: var(--brand-orange-ink); font-weight: 600;">tourmanager@rhy-wehra-schraenzer.de</a>
+                  </li>
+                  <li>
+                    <strong>Schriftführer (Benjamin Kuttler):</strong><br>
+                    <a href="mailto:Schrifti@rhy-wehra-schraenzer.de" style="color: var(--brand-orange-ink); font-weight: 600;">Schrifti@rhy-wehra-schraenzer.de</a>
+                  </li>
+                  <li>
+                    <strong>Webmaster &amp; Social Media:</strong><br>
+                    <a href="mailto:webmaster@rhy-wehra-schraenzer.de" style="color: var(--brand-orange-ink); font-weight: 600;">webmaster@rhy-wehra-schraenzer.de</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Accessible Contact Form -->
+            <div class="card">
+              <span class="eyebrow">Nachricht schreiben</span>
+              <h2 style="font-size: var(--text-xl); text-transform: uppercase; margin-block-end: 1.25rem;">
+                Kontaktformular
+              </h2>
+
+              <div id="contact-form-status" class="form-status" role="status" tabindex="-1" hidden></div>
+
+              <form id="contact-form" class="form-stack" novalidate>
+                <div class="field">
+                  <label for="contact-topic">Anliegen</label>
+                  <select id="contact-topic" name="topic" required data-error="topic-error">
+                    <option value="">Bitte Thema auswählen…</option>
+                    <option value="Allgemeine Anfrage">Allgemeine Anfrage</option>
+                    <option value="Auftrittsanfrage / Booking">Auftrittsanfrage / Booking</option>
+                    <option value="Mitglied werden / Offene Probe">Mitglied werden / Offene Probe</option>
+                    <option value="Schränzerball">Schränzerball</option>
+                  </select>
+                  <div id="topic-error" class="error-msg">Bitte wähle ein passendes Thema aus.</div>
+                </div>
+
+                <div class="field">
+                  <label for="contact-name">Name</label>
+                  <span id="name-hint" class="hint">Dein Vor- und Nachname</span>
+                  <input
+                    type="text"
+                    id="contact-name"
+                    name="name"
+                    required
+                    minlength="2"
+                    autocomplete="name"
+                    aria-describedby="name-hint"
+                    data-error="name-error"
+                  >
+                  <div id="name-error" class="error-msg">Bitte gib deinen Namen an (mindestens 2 Zeichen).</div>
+                </div>
+
+                <div class="field">
+                  <label for="contact-email">E-Mail-Adresse</label>
+                  <span id="email-hint" class="hint">Format: name@beispiel.de</span>
+                  <input
+                    type="email"
+                    id="contact-email"
+                    name="email"
+                    required
+                    inputmode="email"
+                    autocomplete="email"
+                    aria-describedby="email-hint"
+                    data-error="email-error"
+                  >
+                  <div id="email-error" class="error-msg">Bitte gib eine gültige E-Mail-Adresse ein.</div>
+                </div>
+
+                <div class="field">
+                  <label for="contact-message">Nachricht</label>
+                  <span id="message-hint" class="hint">Bei Auftrittsanfragen gerne Datum, Ort und Veranstaltung nennen.</span>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    required
+                    minlength="10"
+                    aria-describedby="message-hint"
+                    data-error="message-error"
+                  ></textarea>
+                  <div id="message-error" class="error-msg">Bitte schreibe eine Nachricht mit mindestens 10 Zeichen.</div>
+                </div>
+
+                <div class="field checkbox-field">
+                  <input
+                    type="checkbox"
+                    id="contact-privacy"
+                    name="privacy"
+                    required
+                    data-error="privacy-error"
+                  >
+                  <label for="contact-privacy" style="font-weight: 500;">
+                    Ich habe die <a href="datenschutz.html" style="color: var(--brand-orange-ink); font-weight: 600;">Datenschutzerklärung</a>
+                    zur Kenntnis genommen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung meiner Anfrage einverstanden.
+                  </label>
+                  <div id="privacy-error" class="error-msg">Bitte bestätige den Datenschutzhinweis.</div>
+                </div>
+
+                <div>
+                  <button type="submit" class="btn btn--primary">Anfrage vorbereiten &amp; senden</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </body>
+</html>

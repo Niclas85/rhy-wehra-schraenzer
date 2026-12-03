@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vorstandschaft &amp; Probelokal | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <meta
+      name="description"
+      content="Die Vorstandschaft der Rhy-Wehra-Schränzer Öflingen e.V. sowie Standort und Anfahrt zu unserem Probelokal im Hallenkeller Öflingen (Wehratalstraße 48)."
+    >
+    <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="verein">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__bg">
+          <img
+            src="media/generated/brass-craft.jpg"
+            alt=""
+            width="1200"
+            height="800"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Organisation &amp; Heimat</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Vorstandschaft &amp; Probelokal</h1>
+          <p class="page-hero__lead">
+            Die Ansprechpartner hinter den Rhy-Wehra-Schränzern sowie alle Informationen zu unserem
+            Probelokal im Hallenkeller Öflingen.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--snow">
+        <div class="container" style="display: grid; gap: 2.5rem;">
+          <div>
+            <span class="eyebrow">Vereinsführung</span>
+            <h2 class="section-title">Vorstandschaft</h2>
+            <p class="section-lead">Direkte Kontakte für Vereinsfragen, Auftrittsanfragen und Organisation.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Vorstand</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Amt</th>
+                  <th scope="col">Amtsinhaber</th>
+                  <th scope="col">Kontakt</th>
+                </tr>
+              </thead>
+              <tbody id="vorstand-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Unterstützung &amp; Medien</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Bereich</th>
+                  <th scope="col">Verantwortlich</th>
+                  <th scope="col">Kontakt</th>
+                </tr>
+              </thead>
+              <tbody id="support-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="probelokal">
+        <div class="container">
+          <div class="grid-2" style="align-items: center;">
+            <div>
+              <span class="eyebrow">Unsere Heimat</span>
+              <h2 class="section-title">Probelokal – Hallenkeller Öflingen</h2>
+              <p style="color: var(--ink-on-dark-muted);">
+                Im Hallenkeller in Öflingen feilen wir Woche für Woche an unseren neuen Stücken,
+                arrangieren Medleys und heißen interessierte Musiker zur Offenen Probe willkommen.
+              </p>
+
+              <div class="card card--dark" style="margin-block: 1.5rem; border-color: rgb(232 111 22 / 0.4);">
+                <h3 style="text-transform: uppercase; color: var(--brand-brass); margin-block-end: 0.45rem;">Adresse</h3>
+                <p style="margin-block-end: 0.35rem;"><strong>Hallenkeller Öflingen</strong></p>
+                <p style="color: var(--ink-on-dark-muted); margin-block-end: 1rem;">
+                  Wehratalstraße 48<br>
+                  79664 Wehr-Öflingen
+                </p>
+                <a
+                  href="https://maps.google.com/?q=Wehratalstra%C3%9Fe+48,+79664+Wehr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--primary btn--sm"
+                >
+                  Route in Google Maps öffnen ↗
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <div class="media-facade">
+                <img
+                  src="media/generated/tour-alpine-night.jpg"
+                  alt=""
+                  width="800"
+                  height="450"
+                  loading="lazy"
+                  class="media-facade__thumb"
+                >
+                <div class="media-facade__overlay">
+                  <span class="pill-tag pill-tag--accent">Standortkarte</span>
+                  <h3 style="margin: 0; font-size: var(--text-xl); text-transform: uppercase;">
+                    Wehratalstraße 48 · Öflingen
+                  </h3>
+                  <button
+                    type="button"
+                    class="btn btn--primary"
+                    data-map-load="https://maps.google.com/maps?q=Wehratalstra%C3%9Fe%2048%2C%2079664%20Wehr&ie=UTF8&t=m&z=15&output=embed"
+                    data-map-title="Google Maps Karte: Hallenkeller Öflingen, Wehratalstraße 48, 79664 Wehr"
+                  >
+                    Interaktive Karte laden
+                  </button>
+                  <p class="media-facade__note">
+                    Datenschutz-Hinweis: Erst mit deinem Klick wird Google Maps nachgeladen und
+                    eine Verbindung zu Google-Servern aufgebaut.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </body>
+</html>

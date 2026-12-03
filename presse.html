@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presse &amp; Videos | Rhy-Wehra-Schränzer Öflingen e.V.</title>
+    <meta
+      name="description"
+      content="Medienberichte aus Badischer Zeitung und Südkurier sowie Live-Videos der Rhy-Wehra-Schränzer Öflingen aus Mainz, Köln, Wehr und Niederhof."
+    >
+    <link rel="icon" type="image/jpeg" href="media/brand/crest.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body data-page="presse">
+    <div id="site-header-mount"></div>
+
+    <main>
+      <section class="page-hero">
+        <div class="page-hero__bg">
+          <img
+            src="media/generated/schraenzerball-hero.jpg"
+            alt=""
+            width="1600"
+            height="900"
+            fetchpriority="high"
+          >
+        </div>
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Medien &amp; Live-Aufnahmen</span>
+          <h1 id="main-heading" tabindex="-1" class="page-hero__title">Presse &amp; Videos</h1>
+          <p class="page-hero__lead">
+            Hörproben, Rosenmontagszüge in Mainz und Köln sowie ausgewählte Presseberichte aus der
+            regionalen Berichterstattung.
+          </p>
+        </div>
+      </section>
+
+      <section class="section section--dark">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Live erleben</span>
+              <h2 class="section-title">Videothek</h2>
+              <p class="section-lead">
+                Alle Videos sind datenschutzfreundlich per 2-Klick-Lösung über <code>youtube-nocookie.com</code> eingebunden.
+              </p>
+            </div>
+          </div>
+
+          <div class="grid-2" id="videos-grid"></div>
+        </div>
+      </section>
+
+      <section class="section section--snow">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Pressearchiv</span>
+              <h2 class="section-title">In den Medien</h2>
+              <p class="section-lead">Ausgewählte Berichte aus der Badischen Zeitung und dem Südkurier.</p>
+            </div>
+          </div>
+
+          <div class="grid-3" id="press-grid"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-mount"></div>
+  </body>
+</html>
